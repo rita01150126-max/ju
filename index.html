@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiSmart Pro V9 | 終極物流生態系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      
+            @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        
+        :root {
+            --brand-green: #bac7b4; /* 你指定的霧綠色 */
+            --brand-yellow: #facc15; /* 統一速達黃 */
+        }
+
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #fdfdf5; margin: 0; overflow-x: hidden; }
+        
+        /* 基礎容器切換 */
+        .page-container { min-height: 100vh; display: none; width: 100%; }
+        .page-container.active { display: flex; flex-direction: column; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- [新版 Portal] 全螢幕霧綠動態背景 --- */
+        #portal.active { 
+            position: relative;
+            background-color: var(--brand-green);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 漂浮圖案與波浪 */
+        .shape { position: absolute; background: white; opacity: 0.12; border-radius: 50%; z-index: 2; animation: float 18s infinite linear; }
+        .shape-1 { width: 180px; height: 180px; left: 8%; top: 15%; }
+        .shape-2 { width: 300px; height: 300px; right: 10%; bottom: 8%; animation-delay: -4s; border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%; }
+        @keyframes float { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(40px, -60px) rotate(180deg); } 100% { transform: translate(0, 0) rotate(360deg); } }
+        
+        .bg-waves { position: absolute; bottom: 0; width: 100%; height: 250px; opacity: 0.1; z-index: 1; }
+
+        /* --- 超大特色登入艙 --- */
+        .login-chamber {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 4.5rem;
+            display: flex;
+            box-shadow: 0 60px 120px -30px rgba(60, 75, 55, 0.35);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .chamber-left { flex: 1; background: white; padding: 5rem; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid #f1f5f1; }
+        .chamber-right { flex: 1.3; padding: 5rem; background: #fafdfa; }
+
+        .textlogo { font-size: 3.8rem; color: #1e293b; font-weight: 900; letter-spacing: -3px; line-height: 0.9; margin-bottom: 0.5rem; }
+
+        .role-tab { padding: 1.2rem; font-weight: 900; border-radius: 2rem; transition: all 0.3s ease; color: #94a3b8; background: white; border: 1px solid #f1f5f9; }
+        .role-tab.active { background: var(--brand-yellow); color: #4b5a45 !important; box-shadow: 0 10px 20px rgba(234, 179, 8, 0.2); }
+     
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .ai-glow { box-shadow: 0 0 35px rgba(138, 146, 186, 0.6); border: 3px solid #f5f4c1 !important; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(97, 113, 100, 0.8); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+        
+.modal.show { 
+    display: flex !important; 
+}
+        /* 統一放大方塊樣式 */
+        .big-card { padding: 3rem !important; border-radius: 3.5rem !important; }
+        .map-bg { background: #e7ebd3 url('https://user-images.githubusercontent.com/11451034/115582381-643f8a00-a292-11eb-8980-0a25695034c4.png') center/cover; }
+        .truck-icon { animation: drive 10s infinite linear; }
+        @keyframes drive { 0% { transform: translate(-20px, 10px); } 50% { transform: translate(30px, -50px); } 100% { transform: translate(-20px, 10px); } }
+        .task-alert { animation: pulse-red 1.5s infinite; }
+        @keyframes pulse-red { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        :root {
+    /* 這裡定義你的自定義淺橘色 */
+    --my-soft-orange: #bac7b4; 
+  }
+
+
+
+    </style>
+</head>
+<body>
+
+    
+    <div id="portal" class="page-container active">
+        <div class="shape shape-1"></div><div class="shape shape-2"></div>
+        <svg class="bg-waves" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#ffffff" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+
+        <div class="login-chamber">
+            <div class="chamber-left hidden md:flex">
+                <div class="mb-10">
+                    <div class="w-16 h-2 bg-yellow-400 mb-6 rounded-full"></div>
+                    <h2 class="text-slate-900 text-6xl font-black italic leading-tight">智慧物流<br>一鍵達成</h2>
+                </div>
+                <p class="text-slate-500 font-bold text-40px leading-relaxed">串聯賣家、司機與買家實現零延遲體驗</p>
+            </div>
+
+            <div class="chamber-right">
+                <div class="mb-10">
+                    <h1 class="textlogo">統一速達</h1>
+                    <p class="text-slate-400 font-bold tracking-widest text-xs uppercase">Logistics Control</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 bg-white p-2 rounded-[2rem] mb-10 shadow-inner border">
+                    <button onclick="setTab('seller')" id="t-seller" class="role-tab active">賣家端</button>
+                    <button onclick="setTab('driver')" id="t-driver" class="role-tab">司機端</button>
+                    <button onclick="setTab('customer')" id="t-customer" class="role-tab">買家端</button>
+                </div>
+
+                <div id="login-fields" class="space-y-6">
+                    <div id="cust-login-ui" class="hidden space-y-4">
+                        <div class="p-5 bg-white rounded-3xl border border-slate-100 shadow-sm space-y-3">
+                            <p class="text-[10px] font-black text-slate-400 uppercase">帳號密碼登入</p>
+                            <input type="text" placeholder="買家帳號" class="w-full p-4 bg-slate-50 rounded-2xl outline-none border focus:border-yellow-500">
+                            <input type="password" placeholder="密碼" class="w-full p-4 bg-slate-50 rounded-2xl outline-none border focus:border-yellow-500">
+                        </div>
+                        <div class="text-center text-slate-300 font-black italic text-xs uppercase tracking-widest">OR 快速查件</div>
+                        <input type="text" id="order-no" class="w-full p-6 bg-yellow-50 rounded-3xl outline-none border-2 border-yellow-100 focus:border-yellow-400 font-black text-2xl text-yellow-700 text-center" placeholder="LS-8899">
+                    </div>
+
+                    <div id="common-login-ui" class="space-y-4">
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-5 top-5 text-slate-300"></i>
+                            <input type="text" id="u" class="w-full p-5 pl-14 bg-slate-50 rounded-2xl outline-none border focus:border-yellow-500 font-bold" placeholder="帳號 (seller / driver)">
+                        </div>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-5 top-5 text-slate-300"></i>
+                            <input type="password" id="p" class="w-full p-5 pl-14 bg-slate-50 rounded-2xl outline-none border focus:border-yellow-500 font-bold" placeholder="密碼 (1234)">
+                        </div>
+                    </div>
+
+                    <button onclick="login()" class="w-full bg-slate-900 text-white py-6 rounded-[2rem] font-black text-xl shadow-2xl hover:bg-black transform active:scale-95 transition-all">
+                        驗證並登入 <i class="fas fa-bolt ml-2 text-yellow-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="seller-window" class="page-container bg-[#fffef2]">
+        <nav class="bg-white/90 backdrop-blur-md p-6 flex justify-between items-center border-b border-yellow-100 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center space-x-4">
+                <button onclick="logout()" class="w-10 h-10 rounded-2xl bg-yellow-50 flex items-center justify-center text-yellow-600 hover:bg-yellow-100 transition-all">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="h-6 w-[2px] bg-yellow-100"></div>
+                <span class="font-black text-slate-800 italic text-2xl tracking-tighter">Seller<span class="text-yellow-500">Page</span> <span class="text-xs bg-yellow-400 text-white px-2 py-0.5 rounded-md not-italic ml-1">SELLER</span></span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-black text-yellow-600 uppercase leading-none">授權賣家</p>
+                    <p class="text-sm font-bold text-slate-700">Ting's Store</p>
+                </div>
+                <button onclick="openModal('seller-settings')" class="w-12 h-12 bg-yellow-400 text-white rounded-2xl flex items-center justify-center shadow-lg hover:shadow-yellow-200 transition-all">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </nav>
+
+        <main class="p-6 md:p-10 max-w-7xl mx-auto space-y-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-8 rounded-[3rem] shadow-sm border border-yellow-50/50 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center space-x-6">
+                        <div class="w-16 h-16 bg-yellow-50 rounded-3xl flex items-center justify-center text-yellow-500 text-2xl">
+                            <i id="sync-icon" class="fas fa-sync-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-black text-slate-800">平台訂單同步</h4>
+                            <p class="text-sm text-slate-400 font-medium italic">Status: 連線正常</p>
+                        </div>
+                    </div>
+                    <div class="flex w-full md:w-auto space-x-2">
+                        <select class="bg-slate-50 px-6 py-4 rounded-2xl font-bold text-slate-600 outline-none border border-transparent focus:border-yellow-200 transition-all">
+                            <option>Shopee 蝦皮</option>
+                            <option>賣貨便</option>
+                            <option>momo</option>
+                        </select>
+                        <button onclick="refreshData()" class="bg-yellow-400 hover:bg-yellow-500 text-white px-8 py-4 rounded-2xl font-black transition-all shadow-md shadow-yellow-100">
+                            同步
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-900 p-8 rounded-[3rem] shadow-xl text-white flex justify-between items-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-slate-400 text-xs font-black uppercase tracking-widest mb-1">今日總營收</p>
+                        <p class="text-3xl font-black italic">$128,400</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center relative z-10">
+                        <i class="fas fa-chart-line text-yellow-400"></i>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-yellow-500/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+
+            <div id="ai-card" class="bg-white p-10 rounded-[4rem] shadow-xl border-4 border-transparent transition-all duration-700 relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <span class="bg-yellow-100 text-yellow-700 text-[10px] font-black px-3 py-1 rounded-full uppercase">AI Analysis</span>
+                        <h3 class="text-3xl font-black italic text-slate-800 tracking-tighter">AI 出貨量能預測</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div class="flex items-baseline space-x-4">
+                            <p id="predict-num" class="text-[10rem] font-black leading-none tracking-tighter text-slate-900">--</p>
+                            <span class="text-2xl font-black text-slate-300">PCS</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-6 bg-yellow-50/50 rounded-[2.5rem] border border-yellow-100 flex items-center justify-between">
+                                <p class="text-yellow-800 font-black italic">最佳集貨時段：15:30</p>
+                                <i class="fas fa-bolt text-yellow-400"></i>
+                            </div>
+                            <div class="p-6 bg-slate-50 rounded-[2.5rem] flex items-center justify-between opacity-60">
+                                <p class="text-slate-600 font-bold">目前集貨門檻：<span id="display-threshold">50</span> 件</p>
+                                <i class="fas fa-filter"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-request" disabled class="w-full mt-10 py-8 rounded-[2.5rem] font-black text-2xl transition-all duration-500 shadow-xl bg-slate-100 text-slate-400 cursor-not-allowed">
+                        等待數據同步...
+                    </button>
+                </div>
+                <div class="absolute -bottom-10 -right-10 text-[20rem] text-yellow-50/30 font-black italic -rotate-12 pointer-events-none">AI</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-10">
+                <div class="bg-white p-10 rounded-[3.5rem] shadow-sm border border-yellow-50">
+                    <h4 class="font-black text-slate-800 text-xl italic mb-8"><i class="fas fa-bell mr-2 text-yellow-500"></i>發送紀錄</h4>
+                    <div id="notif-log" class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-2xl text-slate-400 text-sm font-bold text-center italic">暫無今日通知紀錄</div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-white p-10 rounded-[3.5rem] shadow-sm border border-yellow-50">
+    <h4 class="font-black text-slate-800 text-xl italic mb-8"><i class="fas fa-truck mr-2 text-yellow-500"></i>司機調度狀態</h4>
+    
+    <div id="nearby-status" class="flex items-center space-x-4 p-6 bg-yellow-50/30 rounded-3xl">
+        <div class="w-12 h-12 bg-yellow-400 text-white rounded-2xl flex items-center justify-center animate-bounce">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div>
+            <p class="font-black text-slate-800">附近有 3 位司機</p>
+            <p class="text-xs text-yellow-600 font-bold">隨時待命集貨</p>
+        </div>
+    </div>
+
+    <div id="driver-arrival-info" class="hidden mt-4 p-6 bg-slate-500 text-white rounded-3xl border-l-8 border-yellow-400  animate-pulse">
+        <div class="flex justify-between items-start mb-2">
+            <span class="text-[10px] bg-yellow-400 text-slate-900 px-2 py-0.5 rounded font-black">司機已接單</span>
+            <span class="text-xs text-slate-400 italic">預計 15 分鐘後抵達</span>
+        </div>
+        <p class="font-black text-lg">Mr. Chen (陳司機)</p>
+        <p class="text-sm text-slate-400 mb-3">車號：ABC-1234</p>
+        <a href="tel:0912345678" class="text-xs bg-white/10 px-4 py-2 rounded-xl hover:bg-white/20 transition-all inline-block">
+            <i class="fas fa-phone-alt mr-1"></i> 聯繫司機
+        </a>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+<div id="driver-window" class="page-container bg-[#f2f8f2]">
+        <nav class="bg-slate-900 p-6 flex justify-between items-center sticky top-0 z-30 shadow-2xl">
+            <div class="flex items-center space-x-4">
+                <button onclick="logout()" class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+                    <i class="fas fa-power-off"></i>
+                </button>
+                <div class="h-6 w-[1px] bg-slate-700"></div>
+                <span class="font-black text-white italic text-2xl tracking-tighter">Driver<span class="text-emerald-400">Page</span> <span class="text-[10px] bg-emerald-500 text-slate-900 px-2 py-0.5 rounded-md not-italic ml-1">DRIVER</span></span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="text-right">
+                    <p class="text-[10px] font-black text-emerald-400 uppercase leading-none">執勤中</p>
+                    <p class="text-sm font-bold text-white">Mr.chen 司機</p>
+                </div>
+                <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                    <i class="fas fa-truck text-slate-900"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6 md:p-10 max-w-5xl mx-auto space-y-8">
+            <div class="bg-white p-8 rounded-[3.5rem] shadow-sm border border-emerald-100 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="flex h-3 w-3 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                            </span>
+                            <h3 class="text-2xl font-black text-slate-800 italic">AI 最佳路線優化</h3>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-slate-500 font-bold flex items-center">
+                                <i class="fas fa-exclamation-triangle text-amber-500 mr-2"></i> 
+                                避開：中山路二段 (道路施工中)
+                            </p>
+                            <p class="text-emerald-600 font-black text-xl">
+                                建議路徑：改行 建國快速道路
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 px-8 py-6 rounded-[2.5rem] text-center border border-emerald-100">
+                        <p class="text-[10px] font-black text-emerald-600 uppercase mb-1 tracking-widest">預計節省</p>
+                        <p class="text-4xl font-black text-emerald-700 italic">12.5 <span class="text-sm">min</span></p>
+                    </div>
+                </div>
+                <i class="fas fa-map-marked-alt absolute -right-4 -bottom-4 text-9xl text-emerald-50/50 -rotate-12"></i>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <h4 class="text-sm font-black text-slate-400 uppercase tracking-[0.3em] ml-4">今日待配送 (1)</h4>
+                
+                <div class="bg-white p-8 rounded-[3.5rem] shadow-sm border border-emerald-50 hover:border-emerald-200 transition-all group">
+                    <div class="flex flex-col md:flex-row justify-between gap-8">
+                        <div class="space-y-6 flex-1">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-500">
+                                    <i class="fas fa-user-circle text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-black text-slate-800">陳先生 <span class="text-sm text-slate-300 ml-2">#LS-8899</span></p>
+                                    <p class="text-slate-400 font-bold">新竹市東區研發一路12號</p>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50 p-6 rounded-3xl border-2 border-dashed border-amber-200 flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-amber-200 text-amber-700 rounded-full flex items-center justify-center animate-pulse">
+                                    <i class="fas fa-comment-dots"></i>
+                                </div>
+                                <p class="text-amber-800 font-black">顧客指定：改送管理室代收</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-between items-end space-y-4">
+                            <span class="text-2xl font-black text-emerald-600 bg-emerald-50 px-6 py-2 rounded-2xl">距離 0.8 km</span>
+                            <div class="flex space-x-2 w-full md:w-auto">
+                             <a href="tel:0912345678" class="flex-1 md:flex-none p-4 bg-slate-100 text-slate-400 rounded-2xl hover:bg-slate-200 transition-all text-center">
+                             <i class="fas fa-phone-alt"></i>
+                            </a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=新竹市東區研發一路12號" 
+       target="_blank" 
+       class="flex-1 md:flex-none px-8 py-4 bg-slate-900 text-white rounded-2xl font-black shadow-lg text-center hover:bg-black transition-all">
+        開啟導航 <i class="fas fa-location-arrow ml-1 text-emerald-400"></i>
+    </a>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 p-10 rounded-[4rem] text-emerald-800 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h4 class="text-center font-black text-slate-900 text-sm uppercase tracking-[0.4em] mb-8">電子驗證簽收</h4>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <input type="text" id="v-code" placeholder="請輸入 4 位領件碼" 
+                               class="flex-1 bg-white/10 border-2 border-emerald-700 p-8 rounded-[2.5rem] text-center font-black text-4xl outline-none focus:border-emerald-400 focus:bg-white/20 transition-all placeholder:text-emerald-800/50">
+                        <button onclick="checkCode()" class="bg-green-900/50 text-slate-900 px-12 py-8 rounded-[2.5rem] font-black text-2xl hover:bg-white hover:scale-105 transition-all active:scale-95 shadow-xl">
+                            確認簽收
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute -left-10 -bottom-10 text-[15rem] font-black text-white/[0.03] italic pointer-events-none">SIGN</div>
+            </div>
+        </main>
+    </div>
+    
+
+   <div id="customer-window" class="page-container" style="background-color: #fdfaf5;">
+    <nav class="p-6 flex justify-between items-center sticky top-0 bg-white/90 backdrop-blur-xl z-30 border-b border-orange-100 shadow-sm">
+        <div class="flex items-center  space-x-4">
+            <button onclick="logout()" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-orange-50 text-orange-600 hover:bg-orange-100 transition-all">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="h-6 w-[2px] bg-orange-100"></div>
+            <span class="font-black text-slate-500 italic text-3xl tracking-tighter">
+                Customer<span class="text-amber-400">Page</span>
+                <span class="text-[10px] bg-amber-300 text-white px-2 py-0.5 rounded-md not-italic ml-1 shadow-sm">CUSTOMER</span>
+            </span>
+        </div>
+        <div class="flex items-end space-x-3">
+    
+    </div>
+
+<div id="shipping-toast" class="hidden transform -translate-y-10 opacity-0 transition-all duration-500 bg-slate-900 text-white p-6 rounded-[2.5rem] shadow-2xl flex items-center space-x-4 mb-6 border-b-4 border-yellow-400">
+    <div class="w-12 h-12 bg-yellow-400 text-slate-900 rounded-2xl flex items-center justify-center text-xl">
+        <i class="fas fa-truck-fast"></i>
+    </div>
+    <div class="flex-1">
+        <p class="font-black text-sm uppercase tracking-widest text-yellow-400">最新通知</p>
+        <p id="toast-msg" class="font-bold text-base text-slate-100">包裹已在路上！</p>
+    </div>
+    <button onclick="this.parentElement.classList.add('hidden')" class="text-slate-500"><i class="fas fa-times"></i></button>
+</div>
+        <button onclick="openModal('customer-settings')" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-inner border border-slate-100 relative group">
+            <i class="fas fa-cog text-slate-400 group-hover:text-orange-500 transition-colors text-xl"></i>
+            <span class="absolute -bottom-1 right-0 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white"></span>
+        </button>
+    </nav>
+
+    <main class="p-8 md:p-12 max-w-4xl mx-auto space-y-10 pb-20">
+        
+        <div class="bg-amber-300 p-12 rounded-[4rem] shadow-xl border border-orange-50/50 relative overflow-hidden group">
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="space-y-3 text-center md:text-left">
+                    <p class="text-[11px] text-orange-600 font-black uppercase tracking-[0.3em]">包裹追蹤中</p>
+                    <h3 class="text-5xl font-black text-slate-900 tracking-tight">LS-8899</h3>
+                    <p class="text-lg text-slate-500 font-bold">預計今日（3/21） <span class="text-2xl text-orange-600 underline">15:30 - 17:00</span> 送達</p>
+                </div>
+                <div class="w-32 h-32 bg-orange-100 text-orange-600 rounded-[3rem] flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:rotate-12">
+                    <i class="fas fa-truck-fast text-6xl"></i>
+                </div>
+            </div>
+            <i class="fas fa-box absolute -right-10 -bottom-10 text-[20rem] text-orange-50/20 -rotate-12 pointer-events-none"></i>
+        </div>
+
+        <div class="rounded-[4rem] border-4 border-white overflow-hidden shadow-2xl bg-white relative">
+            <div class="p-8 border-b bg-slate-50 flex justify-between items-center">
+                <h4 class="font-black text-xl text-slate-800 italic">即時動態追蹤</h4>
+                <span class="text-xs text-orange-600 font-bold bg-white px-4 py-2 rounded-full shadow-sm">
+                    <i class="fas fa-check mr-1 text-emerald-500"></i>車輛已進入您的區域
+                </span>
+            </div>
+            <div class="h-96 relative">
+    <iframe 
+        class="w-full h-full border-0"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.841804365751!2d121.00676447607755!3d24.78376994799015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34683669670d8591%3A0x673322a36d222237!2z5ZyL56uL5riF6I-v5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1711000000000!5m2!1szh-TW!2stw" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    
+    <div class="truck-icon absolute top-1/2 left-1/2 -mt-10 -ml-10 text-orange-500 pointer-events-none" style="filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));">
+        <i class="fas fa-truck-moving text-6xl"></i>
+        <div class="bg-white px-2 py-1 rounded shadow-md text-[10px] font-black text-slate-800 -mt-2">司機在此</div>
+    </div>
+</div>
+        </div>
+
+        <div class="bg-yellow-100/50 rounded-[4rem] p-12 text-center shadow-2xl relative overflow-hidden border-t-8 border-amber-400">
+            <div id="sig-overlay" class="hidden absolute inset-0 bg-slate-900/98 flex items-center justify-center z-20 p-8">
+                <p class="text-2xl font-black text-orange-400 italic">驗證碼已停用 (改送管理室)</p>
+            </div>
+            
+            <p class="text-sm text-slate-400 font-bold uppercase mb-8 tracking-[0.5em]">領件驗證碼 (OTP)</p>
+            
+            <div class="flex justify-center space-x-6 mb-12">
+                <span class="w-20 h-28 bg-slate-100/50 border border-emerald-100/10 rounded-3xl flex items-center justify-center text-6xl font-black text-slate-800 shadow-inner">5</span>
+                <span class="w-20 h-28 bg-slate-100/50 border border-white/10 rounded-3xl flex items-center justify-center text-6xl font-black text-slate-800 shadow-inner">8</span>
+                <span class="w-20 h-28 bg-slate-100/50 border border-white/10 rounded-3xl flex items-center justify-center text-6xl font-black text-slate-800 shadow-inner">2</span>
+                <span class="w-20 h-28 bg-slate-100/50 border border-white/10 rounded-3xl flex items-center justify-center text-6xl font-black text-slate-800 shadow-inner">1</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+                <button onclick="openModal('date-modal')" class="w-full md:col-span-2 bg-amber-400 text-white py-6 rounded-[2rem] font-black text-xl shadow-lg shadow-orange-900/30 hover:bg-orange-700 active:scale-95 transition-all">
+                    <i class="fas fa-calendar-check mr-2"></i> 更改日期 / 時間
+                </button>
+                <button onclick="toManager()" class="w-full bg-slate-800 text-slate-300 py-6 rounded-[2rem] font-bold text-base hover:bg-slate-700 active:scale-95 transition-all">
+                    改送管理室代收
+                </button>
+            </div>
+            
+        </div>
+         <div class="bg-gray-500/20 p-10 rounded-[4rem] shadow-sm border border-red-50 relative overflow-hidden">
+    <div class="flex items-center justify-between">
+        <div>
+            <h4 class="text-2xl font-black text-slate-800 italic">需要退貨？</h4>
+            <p class="text-slate-400 font-bold">我們提供最便利的逆向物流方案</p>
+        </div>
+        <button onclick="openModal('return-choice-modal')" class="bg-red-500 text-white px-8 py-4 rounded-3xl font-black shadow-lg hover:bg-red-600 transition-all">
+            申請退貨 <i class="fas fa-undo ml-2"></i>
+        </button>
+    </div>
+</div>
+
+<div id="return-choice-modal" class="modal">
+    <div class="bg-white w-full max-w-md rounded-[3rem] p-10">
+        <h3 class="text-2xl font-black mb-6 text-center italic">選擇退貨方式</h3>
+        <div class="grid grid-cols-1 gap-4">
+            <button onclick="selectReturnMethod('dropoff')" class="group p-6 border-2 border-slate-100 rounded-[2rem] hover:border-amber-400 transition-all text-left">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center group-hover:bg-amber-400 group-hover:text-white transition-all">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-slate-800">自行寄件 (QR Code)</p>
+                        <p class="text-xs text-slate-400">至711門市ibon台掃碼</p>
+                    </div>
+                </div>
+            </button>
+            <button onclick="selectReturnMethod('pickup')" class="group p-6 border-2 border-slate-100 rounded-[2rem] hover:border-emerald-100 hover:border-emerald-400 transition-all text-left">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center group-hover:bg-emerald-400 group-hover:text-white transition-all">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-slate-800">司機上門收件</p>
+                        <p class="text-xs text-slate-400">專業司機預約時段到府</p>
+                    </div>
+                </div>
+            </button>
+        </div>
+        <button onclick="closeModal('return-choice-modal')" class="w-full mt-6 text-slate-400 font-bold">取消</button>
+    </div>
+</div>
+
+<div id="qrcode-modal" class="modal">
+    <div class="bg-white w-full max-w-sm rounded-[3rem] p-10 text-center">
+        <div class="p-8 bg-slate-50 rounded-3xl mb-6">
+            <i class="fas fa-qrcode text-8xl text-slate-800"></i>
+            <p class="mt-4 font-black text-slate-500 tracking-widest">R-2026-8899</p>
+        </div>
+        <h4 class="text-xl font-black mb-2">退貨代碼已生成</h4>
+        <p class="text-sm text-slate-400 mb-8 font-bold">請於 48 小時內至櫃檯掃描</p>
+        <button onclick="closeModal('qrcode-modal')" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black">確定</button>
+    </div>
+</div>
+
+<div id="pickup-modal" class="modal">
+    <div class="bg-white w-full max-w-sm rounded-[3rem] p-10">
+        <h3 class="text-xl font-black mb-6 italic text-emerald-600 text-center">預約收件時段</h3>
+        <div class="space-y-3 mb-8">
+            <button onclick="confirmPickup('明天 09:00 - 14:00')" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border hover:border-emerald-500 text-left flex justify-between items-center">
+                <span>03/22 (明日) 09:00 - 14:00</span>
+                <i class="fas fa-chevron-right text-xs text-slate-300"></i>
+            </button>
+            <button onclick="confirmPickup('明天 14:00 - 19:00')" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border hover:border-emerald-500 text-left flex justify-between items-center">
+                <span>03/22 (明日) 14:00 - 19:00</span>
+                <i class="fas fa-chevron-right text-xs text-slate-300"></i>
+            </button>
+        </div>
+        <div class="bg-blue-50 p-4 rounded-2xl mb-6 flex items-start space-x-3">
+            <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+            <p class="text-[11px] text-blue-700 font-bold leading-relaxed">司機將在抵達前 15 分鐘以 09xx-xxx-xxx 電話聯繫，請保持通訊暢通。</p>
+        </div>
+        <button onclick="closeModal('pickup-modal')" class="w-full text-slate-400 font-bold">返回</button>
+    </div>
+    </main>
+</div>
+
+
+    <div id="driver-task-modal" class="modal">
+        <div class="bg-white w-full max-w-md rounded-[3rem] p-10 text-center task-alert">
+            <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-bell text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-black mb-2">有新的集貨請求！</h3>
+            <p id="task-info" class="text-slate-500 font-bold mb-8">賣家正在等待集貨...</p>
+            <div class="space-y-3">
+                <button onclick="acceptTask()" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-xl shadow-xl">立刻前往收貨</button>
+                <button onclick="closeModal('driver-task-modal')" class="w-full text-slate-400 font-bold py-2">稍後處理</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customer-settings" class="modal">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-10">
+            <h3 class="text-xl font-black mb-8 italic text-amber-500">我的偏好設定</h3>
+            <div class="space-y-8">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-bold">接收配送通知 (簡訊/推送)</span>
+                    <input type="checkbox" checked class="w-12 h-6 accent-orange-600">
+                </div>
+                <div class="flex justify-between items-center border-t pt-8">
+                    <span class="text-sm font-bold">開啟電子簽收碼</span>
+                    <input type="checkbox" checked onchange="toggleSig(this.checked)" class="w-12 h-6 accent-orange-600">
+                </div>
+                <button onclick="closeModal('customer-settings')" class="w-full bg-amber-500 text-white py-5 rounded-2xl font-black">儲存並返回</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="date-modal" class="modal">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-10">
+            <h3 class="text-xl font-black mb-6 italic text-orange-600 text-center">修改配送時段（一週內）</h3>
+            <div class="grid grid-cols-2 gap-4 mb-8 text-center">
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/22 </button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/23 </button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/24</button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/25</button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/26</button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/27</button>
+                <button class="p-5 bg-slate-50 rounded-2xl font-bold border hover:border-orange-500 hover:bg-orange-100/10">03/28</button>
+            </div>
+            <div class="p-5 bg-red-50 border-2 border-red-100 rounded-3xl mb-8">
+                <p class="text-xs text-red-600 font-black italic">⚠️ 距離送達僅剩 20 分鐘</p>
+                <p class="text-[11px] text-red-500 mt-2 leading-relaxed font-bold">司機已在您的配送區塊。若於【30 分鐘前】未更改，司機仍會依照原計畫抵達，建議您直接改送管理室。</p>
+            </div>
+            <button onclick="closeModal('date-modal')" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black">確認修改</button>
+        </div>
+    </div>
+
+    <div id="seller-settings" class="modal">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-10">
+            <h3 class="text-xl font-black mb-6 italic text-blue-600">賣家設定</h3>
+            <div class="space-y-6">
+                <div class="flex justify-between items-center"><span class="text-sm font-bold">自動通知顧客</span><input type="checkbox" checked class="w-10 h-5 accent-blue-600"></div>
+                <div><label class="text-xs font-bold text-slate-400">集貨門檻</label><input type="number" id="threshold" value="50" class="w-full p-4 bg-slate-100 rounded-2xl mt-2 outline-none"></div>
+                <button onclick="saveThreshold()" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black">確認儲存</button>
+            </div>
+        </div>
+    </div>
+
+    
+  
+</div>
+<script>
+    let role = 'seller';
+    let currentThreshold = 50;
+
+    // --- 核心框架：彈窗與導航 ---
+
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.style.display = 'flex';
+            // 稍微延遲讓 CSS 過渡動畫生效
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+    }
+
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.remove('show');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+    }
+
+    function setTab(r) {
+        role = r;
+        document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+        document.getElementById('t-' + r).classList.add('active');
+        
+        const custUI = document.getElementById('cust-login-ui');
+        const commonUI = document.getElementById('common-login-ui');
+
+        if (r === 'customer') {
+            custUI.classList.remove('hidden');
+            commonUI.classList.add('hidden');
+        } else {
+            custUI.classList.add('hidden');
+            commonUI.classList.remove('hidden');
+        }
+    }
+
+    // 登入邏輯：進場那一刻就去翻箱倒櫃找任務
+    function login() {
+        document.getElementById('portal').classList.remove('active');
+        document.getElementById(role + '-window').classList.add('active');
+        
+        if(role === 'seller') refreshData();
+        // 修正點：司機登入瞬間立刻執行 checkTask
+        if(role === 'driver') checkTask(); 
+    }
+
+    function logout() {
+        document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+        document.getElementById('portal').classList.add('active');
+    }
+
+    // --- 賣家端：AI 派單系統 ---
+
+    function refreshData() {
+        const btn = document.getElementById('btn-request');
+        const predictDisplay = document.getElementById('predict-num');
+        const aiCard = document.getElementById('ai-card');
+
+        if (!predictDisplay || !btn) return;
+
+        predictDisplay.innerText = "--";
+        predictDisplay.classList.add('animate-pulse');
+        btn.disabled = true;
+        btn.innerText = "AI 分析中...";
+
+        setTimeout(() => {
+            const num = Math.floor(Math.random() * 80) + 20;
+            predictDisplay.innerText = num;
+            predictDisplay.classList.remove('animate-pulse');
+
+            if (num >= currentThreshold) {
+                aiCard.style.borderColor = "#facc15";
+                btn.disabled = false;
+                btn.innerText = "一鍵通知司機集貨";
+                btn.className = "w-full mt-10 py-8 rounded-[2.5rem] font-black text-3xl shadow-2xl bg-gradient-to-r from-yellow-400 to-orange-400 text-white hover:scale-[1.02] active:scale-95 transition-all";
+                btn.onclick = () => sendDispatchAlert(num);
+            } else {
+                aiCard.style.borderColor = "transparent";
+                btn.innerText = `未達門檻 (${num}/${currentThreshold})`;
+                btn.className = "w-full mt-10 py-8 rounded-[2.5rem] font-black text-2xl bg-slate-100 text-slate-300 cursor-not-allowed";
+            }
+        }, 800);
+    }
+// 找到原本的 sendDispatchAlert 函式並修改
+function sendDispatchAlert(qty) {
+    const time = new Date().toLocaleTimeString();
+    
+    // 1. 通知司機 (原有邏輯)
+    const taskData = { 
+        seller: "Ting's Store", 
+        qty: qty, 
+        time: time,
+        timestamp: Date.now() 
+    };
+    localStorage.setItem('task', JSON.stringify(taskData));
+
+    // 2. [新增] 發送通知給買家
+    const shippingNotice = {
+        title: "包裹已出貨！",
+        msg: `您的包裹 LS-8899 已由賣家 Ting's Store 交付物流，預計今日送達。`,
+        time: time,
+        timestamp: Date.now()
+    };
+    localStorage.setItem('shipping_update', JSON.stringify(shippingNotice));
+    
+    alert(`🚀 成功！\n已將 ${qty} 件包裹加入司機調度序列，並自動通知買家。`);
+
+    // 更新賣家日誌 (原有邏輯...)
+    const logContainer = document.getElementById('notif-log');
+    if(logContainer && logContainer.innerText.includes("暫無今日")) logContainer.innerHTML = "";
+    logContainer.insertAdjacentHTML('afterbegin', `
+        <div class="p-4 bg-yellow-50 rounded-2xl border-l-4 border-yellow-400 mb-2 flex justify-between items-center animate-bounce">
+            <span class="font-bold text-slate-700">發送 ${qty} 件集貨請求 (已同步通知買家)</span>
+            <span class="text-[10px] text-slate-400">${time}</span>
+        </div>
+    `);
+}
+
+    function saveThreshold() {
+        const val = document.getElementById('threshold').value;
+        currentThreshold = parseInt(val) || 50;
+        const display = document.getElementById('display-threshold');
+        if (display) display.innerText = currentThreshold;
+        closeModal('seller-settings');
+        refreshData();
+    }
+
+    // --- 司機端：任務接收系統 ---
+
+    function checkTask() {
+    const taskStr = localStorage.getItem('task'); 
+    const driverWin = document.getElementById('driver-window');
+    
+    // 【核心修正】檢查條件：
+    // 1. 必須有任務資料 (taskStr)
+    // 2. 必須【目前正在司機頁面】 (driverWin.classList.contains('active'))
+    if (taskStr && driverWin && driverWin.classList.contains('active')) {
+        const task = JSON.parse(taskStr);
+        const info = document.getElementById('task-info');
+        
+        if (info) {
+            info.innerHTML = `<b class="text-xl text-slate-800">${task.seller}</b><br><span class="text-emerald-600 font-bold">共有 ${task.qty} 件貨物等待收取</span>`;
+        }
+        
+        // 確定人在司機頁面，才跳彈窗
+        openModal('driver-task-modal'); 
+        
+        // 顯示後立刻刪除，確保下次進來不會重複跳
+        localStorage.removeItem('task'); 
+    }
+}
+    // [核心修正] 監聽 storage 事件
+    // 當你在「賣家分頁」存入資料時，「司機分頁」會立刻收到通知，不需要等那 2 秒！
+   // --- 整合到現有的監聽與輪詢 ---
+
+// 修改原本的 window.addEventListener('storage')
+window.addEventListener('storage', (e) => {
+    // 司機看任務
+    if (e.key === 'task' && role === 'driver') {
+        checkTask();
+    }
+    // 賣家看司機回覆
+    if (e.key === 'driver_confirm' && role === 'seller') {
+        checkDriverConfirm();
+    }
+});
+
+// 修改原本的 setInterval
+setInterval(() => {
+    if (role === 'driver') checkTask();
+    if (role === 'seller') checkDriverConfirm();
+}, 2000);
+
+
+    function checkCode() {
+        const code = document.getElementById('v-code').value;
+        if (code === '5821') {
+            alert('🎉 簽收成功！');
+            document.getElementById('v-code').value = "";
+        } else {
+            alert('❌ 驗證碼錯誤。');
+        }
+    }
+
+    // --- 買家端 ---
+    function toManager() {
+        const overlay = document.getElementById('sig-overlay');
+        if (overlay) {
+            overlay.classList.remove('hidden');
+            alert('已變更為管理室代收。');
+        }
+    }
+    window.addEventListener('storage', (e) => {
+    // 只有當我是司機分頁時，才去理會這個通知
+    if (e.key === 'task' && role === 'driver') {
+        checkTask();
+    }
+});
+// 切換電子簽收碼顯示/隱藏
+    function toggleSig(isShown) {
+        const overlay = document.getElementById('sig-overlay');
+        if (overlay) {
+            if (isShown) {
+                overlay.classList.add('hidden'); // 勾選時，隱藏遮罩 (顯示號碼)
+            } else {
+                overlay.classList.remove('hidden'); // 取消勾選，顯示遮罩 (遮住號碼)
+            }
+        }
+    }
+
+    // 當按下「改送管理室」時，同步把設定裡的勾選框也取消掉
+    function toManager() {
+        const overlay = document.getElementById('sig-overlay');
+        const sigCheckbox = document.querySelector('#customer-settings input[type="checkbox"]:nth-of-type(2)');
+        
+        if (overlay) {
+            overlay.classList.remove('hidden'); // 顯示遮罩
+            if (sigCheckbox) sigCheckbox.checked = false; // 將設定頁面的勾選框設為未勾選
+            alert('已變更為管理室代收，電子簽收碼已停用。');
+        }
+    }
+    // --- 司機端：接單動作 ---
+function acceptTask() {
+    closeModal('driver-task-modal');
+    
+    // 1. 產生回傳給賣家的資料
+    const confirmData = {
+        driverName: "Mr. Chen",
+        phone: "0912-345-678",
+        eta: "15", // 分鐘
+        timestamp: Date.now()
+    };
+    
+    // 2. 存入 localStorage 讓賣家端能抓到
+    localStorage.setItem('driver_confirm', JSON.stringify(confirmData));
+    
+    alert('✅ 已接受任務！賣家已收到您的抵達預告。');
+}
+
+// --- 賣家端：監聽司機回覆 ---
+function checkDriverConfirm() {
+    const confirmStr = localStorage.getItem('driver_confirm');
+    const sellerWin = document.getElementById('seller-window');
+    
+    // 如果有接單資料，且目前人在賣家頁面
+    if (confirmStr && sellerWin && sellerWin.classList.contains('active')) {
+        const data = JSON.parse(confirmStr);
+        
+        // 顯示司機資訊卡，隱藏原本的「附近有 3 位司機」
+        const infoCard = document.getElementById('driver-arrival-info');
+        const nearbyStatus = document.getElementById('nearby-status');
+        
+        if (infoCard && nearbyStatus) {
+            nearbyStatus.classList.add('hidden');
+            infoCard.classList.remove('hidden');
+            
+            // 可以在 Log 裡多加一條
+            const logContainer = document.getElementById('notif-log');
+            if (logContainer) {
+                logContainer.insertAdjacentHTML('afterbegin', `
+                    <div class="p-4 bg-slate-900 text-white rounded-2xl border-l-4 border-yellow-400 mb-2 flex justify-between items-center">
+                        <span class="font-bold"><i class="fas fa-check-circle text-yellow-400 mr-2"></i>司機已接單</span>
+                        <span class="text-[10px] opacity-50">剛剛</span>
+                    </div>
+                `);
+            }
+        }
+        
+        // 為了避免重複觸發，處理完就清除
+        localStorage.removeItem('driver_confirm');
+    }
+}
+// --- 退貨系統邏輯 ---
+
+function selectReturnMethod(method) {
+    closeModal('return-choice-modal');
+    
+    // 模擬賣家已在後台確認
+    if (method === 'dropoff') {
+        // 自行寄件：直接顯示 QR Code
+        setTimeout(() => {
+            openModal('qrcode-modal');
+        }, 500);
+    } else {
+        // 上門收件：進入時段預約
+        setTimeout(() => {
+            openModal('pickup-modal');
+        }, 500);
+    }
+}
+
+function confirmPickup(timeSlot) {
+    alert(`📅 預約成功！\n司機將於 ${timeSlot} 上門收件。\n請將退貨物品妥善包裝並準備好。`);
+    closeModal('pickup-modal');
+    
+    // 同步到發送紀錄 (模擬)
+    const logContainer = document.getElementById('notif-log');
+    if (logContainer) {
+        if(logContainer.innerText.includes("暫無今日")) logContainer.innerHTML = "";
+        logContainer.insertAdjacentHTML('afterbegin', `
+            <div class="p-4 bg-emerald-50 rounded-2xl border-l-4 border-emerald-400 mb-2 flex justify-between items-center">
+                <span class="font-bold text-emerald-800">已安排上門收件 (${timeSlot})</span>
+                <span class="text-[10px] text-slate-400">剛剛</span>
+            </div>
+        `);
+    }
+}
+// --- 買家端：即時訊息監聽 ---
+
+function checkShippingUpdate() {
+    const noticeStr = localStorage.getItem('shipping_update');
+    const custWin = document.getElementById('customer-window');
+
+    // 如果有新訊息，且人在買家分頁
+    if (noticeStr && custWin && custWin.classList.contains('active')) {
+        const data = JSON.parse(noticeStr);
+        
+        // 1. 顯示 Toast 浮窗
+        const toast = document.getElementById('shipping-toast');
+        const msgText = document.getElementById('toast-msg');
+        if (toast && msgText) {
+            msgText.innerText = data.msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('-translate-y-10', 'opacity-0');
+            }, 100);
+        }
+
+        // 2. 鈴鐺亮起紅點
+        const bellDot = document.getElementById('bell-dot');
+        const bellIcon = document.querySelector('#cust-bell i');
+        if (bellDot) bellDot.classList.remove('hidden');
+        if (bellIcon) bellIcon.className = "fas fa-bell text-yellow-500 animate-swing";
+
+        // 3. 為了不重複彈出，處理完就清除
+        localStorage.removeItem('shipping_update');
+
+        // 5 秒後自動隱藏通知浮窗
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.classList.add('hidden'), 500);
+        }, 5000);
+    }
+}
+
+// 將此函式加入到原本的 setInterval 輪詢中
+setInterval(() => {
+    if (role === 'driver') checkTask();
+    if (role === 'seller') checkDriverConfirm();
+    if (role === 'customer') checkShippingUpdate(); // [新增]
+}, 2000);
+
+</script>
+</body>
+</html>
